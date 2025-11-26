@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Next Day Predictor</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #0a0f24, #1b1f3b);
+    color: #fff;
+}
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.2);
+    position: relative;
+}
+h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 600;
+}
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    backdrop-filter: blur(4px);
+}
+select option { color: black; }
+button {
+    width: 100%;
+    padding: 14px;
+    background: #00e676;
+    border: none;
+    color: #000;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover { background: #1aff8c; transform: scale(1.05); }
+#loadingMsg, #finalResult {
+    margin-top: 20px;
+    min-height: 25px;
+    font-size: 16px;
+}
+/* Signature */
+.signature {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #888;
+    font-style: italic;
+    text-align: right;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Next Day Predictor 🔮</h2>
+
+    <select id="daySelect">
+        <option value="">Select a day</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+    </select>
+
+    <button id="predictBtn">Predict Next Day</button>
+
+    <div id="loadingMsg"></div>
+    <div id="finalResult"></div>
+
+    <div class="signature">— Zin_7x</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const funnyMessages = [
+        "Hacking NASA for data...",
+        "Searching Google secret files...",
+        "Waking up Einstein for answer...",
+        "Got it..."
+    ];
+
+    const nextDay = {
+        "Monday": "Tuesday",
+        "Tuesday": "Wednesday",
+        "Wednesday": "Thursday",
+        "Thursday": "Friday",
+        "Friday": "Saturday",
+        "Saturday": "Sunday",
+        "Sunday": "Monday"
+    };
+
+    const button = document.getElementById("predictBtn");
+
+    button.addEventListener("click", function() {
+        const day = document.getElementById("daySelect").value;
+        const msgBox = document.getElementById("loadingMsg");
+        const resultBox = document.getElementById("finalResult");
+
+        if (!day) {
+            alert("Please select a day first!");
+            return;
+        }
+
+        msgBox.innerHTML = "";
+        resultBox.innerHTML = "";
+
+        let i = 0;
+
+        function showNextMsg() {
+            if (i < funnyMessages.length) {
+                msgBox.innerHTML = funnyMessages[i];
+                i++;
+                setTimeout(showNextMsg, 1000);
+            } else {
+                msgBox.innerHTML = "";
+                resultBox.innerHTML = `<h3>Next day is: <span style="color:#00e676; font-weight:600;">${nextDay[day]}</span></h3>`;
+            }
+        }
+
+        showNextMsg();
+    });
+});
+</script>
+
+</body>
+</html>
